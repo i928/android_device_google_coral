@@ -78,6 +78,10 @@ vendor.gatekeeper.disable_spu = true
 # Gralloc
 ro.hardware.gralloc=qcom
 
+# HWUI
+debug.hwui.use_hint_manager=true
+debug.hwui.target_cpu_time_percent=30
+
 # Graphics
 debug.sf.enable_adpf_cpu_hint=true
 debug.sf.enable_gl_backpressure=0
