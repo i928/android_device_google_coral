@@ -79,6 +79,7 @@ vendor.gatekeeper.disable_spu = true
 ro.hardware.gralloc=qcom
 
 # Graphics
+debug.sf.enable_adpf_cpu_hint=true
 debug.sf.enable_gl_backpressure=0
 persist.sys.sf.color_mode=0
 persist.sys.sf.color_saturation=1.0
