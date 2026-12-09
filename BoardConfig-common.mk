@@ -65,8 +65,18 @@ BOARD_KERNEL_CMDLINE += \
 BOARD_KERNEL_IMAGE_NAME := Image.lz4
 BOARD_KERNEL_PAGESIZE    := 4096
 BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOT_HEADER_VERSION)
+include device/google/coral/coral-kernel.mk
+ifeq ($(CORAL_KERNEL),4.19)
+TARGET_KERNEL_CONFIG := vendor/sm8150-perf_defconfig vendor/floral.config
+TARGET_KERNEL_SOURCE := kernel/google/msm-4.19
+# dtbo overlays are checked against their base dtb at build time
+TARGET_KERNEL_ADDITIONAL_FLAGS += \
+    DTC_OVERLAY_TEST_EXT=$(abspath .)/prebuilts/misc/linux-x86/libufdt/ufdt_apply_overlay
+# TODO(k419): TARGET_DTB_LIST_WILDCARD once the floral dts land in msm-4.19
+else
 TARGET_KERNEL_CONFIG := floral_defconfig
 TARGET_KERNEL_SOURCE := kernel/google/msm-4.14
+endif
 TARGET_NEEDS_DTBOIMAGE := true
 
 # Partitions

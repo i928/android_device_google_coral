@@ -39,6 +39,18 @@ AB_OTA_POSTINSTALL_CONFIG += \
 $(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota_retrofit.mk)
 
 # AiAi Config
+# msm-4.19 moves the L3 devfreq voters under qcom,devfreq-l3 and drops
+# l3-cdsp; s2idle never reaches system sleep there. Its power rc/powerhint
+# use those names.
+include device/google/coral/coral-kernel.mk
+ifeq ($(CORAL_KERNEL),4.19)
+CORAL_POWER_RC := init.power.k419.rc
+CORAL_POWERHINT := powerhint.k419.json
+else
+CORAL_POWER_RC := init.power.rc
+CORAL_POWERHINT := powerhint.json
+endif
+
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/permissions/allowlist_com.google.android.as.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/sysconfig/allowlist_com.google.android.as.xml
 
@@ -263,7 +275,7 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/init/init.insmod.flame.cfg:$(TARGET_COPY_OUT_VENDOR)/etc/init.insmod.flame.cfg \
     $(LOCAL_PATH)/init/init.insmod.sh:$(TARGET_COPY_OUT_VENDOR)/bin/init.insmod.sh \
     $(LOCAL_PATH)/init/init.logging.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.$(PRODUCT_PLATFORM).logging.rc \
-    $(LOCAL_PATH)/init/init.power.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.$(PRODUCT_PLATFORM).power.rc \
+    $(LOCAL_PATH)/init/$(CORAL_POWER_RC):$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.$(PRODUCT_PLATFORM).power.rc \
     $(LOCAL_PATH)/init/init.radio.sh:$(TARGET_COPY_OUT_VENDOR)/bin/init.radio.sh \
     $(LOCAL_PATH)/init/init.ramoops.sh:$(TARGET_COPY_OUT_VENDOR)/bin/init.ramoops.sh \
     $(LOCAL_PATH)/init/init.recovery.device.rc:recovery/root/init.recovery.coral.rc \
@@ -410,7 +422,7 @@ PRODUCT_COPY_FILES += \
 include hardware/google/pixel/power-libperfmgr/aidl/device.mk
 
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/power/powerhint.json:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.json
+    $(LOCAL_PATH)/configs/power/$(CORAL_POWERHINT):$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.json
 
 # Properties
 TARGET_PRODUCT_PROP := $(LOCAL_PATH)/product.prop
