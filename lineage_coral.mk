@@ -49,3 +49,9 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
     DeviceProduct=coral
 
 $(call inherit-product, vendor/google/coral/coral-vendor.mk)
+
+# Motion Sense (Soli/Oslo): OsloFeedback, bridge, settings, SystemUI overlay.
+# Must come after the device and vendor products. Country override: coral has
+# no SIM and Oslo otherwise gates availability on the network country.
+FLORAL_MOTION_COUNTRY_OVERRIDE := true
+$(call inherit-product, vendor/hecker/floral/motionsense/motionsense.mk)

@@ -16,3 +16,4 @@ TARGET_RECOVERY_UI_MARGIN_HEIGHT := 165
 # Includes
 include device/google/coral/BoardConfig-common.mk
 include vendor/google/coral/BoardConfigVendor.mk
+include vendor/hecker/floral/motionsense/BoardConfigMotionSense.mk
