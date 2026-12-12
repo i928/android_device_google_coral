@@ -65,9 +65,31 @@ BOARD_KERNEL_CMDLINE += \
 BOARD_KERNEL_IMAGE_NAME := Image.lz4
 BOARD_KERNEL_PAGESIZE    := 4096
 BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOT_HEADER_VERSION)
-TARGET_KERNEL_CONFIG := floral_defconfig
-TARGET_KERNEL_SOURCE := kernel/google/msm-4.14
 TARGET_NEEDS_DTBOIMAGE := true
+include $(DEVICE_COMMON_PATH)/coral-kernel.mk
+ifeq ($(CORAL_KERNEL),4.19)
+TARGET_KERNEL_SOURCE := $(CORAL_KERNEL_SOURCE)
+TARGET_KERNEL_CONFIG := vendor/sm8150-perf_defconfig vendor/floral.config
+# Same toolchain setup as crosshatch's msm-4.19 build: kernel Clang r614150,
+# ld.lld for the LTO link, no LLVM_IAS.
+TARGET_KERNEL_CLANG_VERSION := r614150
+TARGET_KERNEL_CLANG_PATH := $(abspath .)/prebuilts/clang/kernel/$(HOST_PREBUILT_TAG)/clang-$(TARGET_KERNEL_CLANG_VERSION)
+TARGET_KERNEL_LLVM_BINUTILS := false
+TARGET_KERNEL_ADDITIONAL_FLAGS := \
+    LD=$(TARGET_KERNEL_CLANG_PATH)/bin/ld.lld \
+    DTC_OVERLAY_TEST_EXT=$(abspath .)/prebuilts/misc/linux-x86/libufdt/ufdt_apply_overlay \
+    KSU_VERSION_TAG_OVERRIDE=v3.4.1
+# Userspace (and the vendor blobs) stay on the msm-4.14 UAPI headers.
+TARGET_KERNEL_HEADERS_SOURCE := kernel/google/msm-4.14
+# boot.img: the one floral base dtb. dtbo.img: every board overlay, as the
+# 4.14 kernel's own dtbo.img (no board ids: the bootloader matches them by
+# their msm-id/board-id properties).
+TARGET_DTB_LIST_WILDCARD := google/sm8150-v2-floral
+BOARD_KERNEL_SEPARATED_DTBO := true
+else
+TARGET_KERNEL_SOURCE := kernel/google/msm-4.14
+TARGET_KERNEL_CONFIG := floral_defconfig
+endif
 
 # Partitions
 -include vendor/lineage/config/BoardConfigReservedSize.mk
