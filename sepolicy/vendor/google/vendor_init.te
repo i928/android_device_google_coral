@@ -38,3 +38,6 @@ set_prop(vendor_init, vendor_battery_defender_prop)
 
 # ro.vendor.aware_available (Motion Sense) from /vendor/build.prop
 set_prop(vendor_init, vendor_aware_available_prop)
+
+# init.*.rc writes /sys/kernel/debug/faceauth/debug_enabled (debug knob only)
+dontaudit vendor_init debugfs:file { open write };
