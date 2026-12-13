@@ -60,6 +60,8 @@ set_prop(hal_camera_default, vendor_faceauth_prop)
 get_prop(hal_camera_default, serialno_prop)
 get_prop(hal_camera_default, camera_ro_prop)
 get_prop(hal_camera_default, vendor_display_prop)
+# A17: the camera provider reads ro.zygote.disable_gl_preload at start
+get_prop(hal_camera_default, zygote_config_prop)
 
 hal_client_domain(hal_camera_default, hal_graphics_composer)
 
