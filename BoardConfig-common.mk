@@ -171,3 +171,33 @@ WIFI_HIDL_FEATURE_AWARE := true
 WIFI_HIDL_FEATURE_DUAL_INTERFACE := true
 WIFI_HIDL_UNIFIED_SUPPLICANT_SERVICE_RC_ENTRY := true
 WPA_SUPPLICANT_VERSION := VER_0_8_X
+
+# Preinstalled apps (preinstall.mk), as sunfish's BoardConfigLineage.mk.
+# prebuilts/extra-apps is untracked local content; skip its sepolicy when a
+# freshly synced tree does not have it. Its file_contexts labels /product/app,
+# so it belongs to the product policy (A17 Treble labeling rejects vendor
+# file_contexts that label platform partitions).
+ifneq ($(wildcard device/google/coral/prebuilts/extra-apps/sepolicy/file_contexts),)
+PRODUCT_PRIVATE_SEPOLICY_DIRS += device/google/coral/prebuilts/extra-apps/sepolicy
+endif
+
+# libksud.so/ksud are ELF files shipped via PRODUCT_COPY_FILES (preinstall.mk);
+# board-scoped, ignored when set from a product .mk.
+BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
+
+# PRODUCT_COPY_FILES copies with plain cp and drops +x; the manager execs
+# libksud.so directly, so force the bit with a stamp (same condition as the
+# libksud.so copy in preinstall.mk: only when KernelSUNext ships).
+CORAL_KSU_APP := $(wildcard device/google/coral/prebuilts/extra-apps/prebuilt/KernelSUNext.apk)
+ifeq ($(CORAL_RELEASE)$(or $(CORAL_RELEASE_TRANSITION),1),10)
+ifeq ($(filter KernelSUNext,$(shell sed -e 's/#.*//' device/google/coral/release.txt 2>/dev/null)),)
+CORAL_KSU_APP :=
+endif
+endif
+ifneq ($(CORAL_KSU_APP),)
+libksud_chmod_stamp := $(OUT_DIR)/libksud_chmod.stamp
+$(libksud_chmod_stamp): $(PRODUCT_OUT)/$(TARGET_COPY_OUT_PRODUCT)/app/KernelSUNext/lib/arm64/libksud.so
+	chmod 755 $<
+	touch $@
+endif
+droidcore: $(libksud_chmod_stamp)

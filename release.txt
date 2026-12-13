@@ -1,0 +1,41 @@
+# What a release build ships (CORAL_RELEASE=1). Personal builds ignore this
+# file and ship everything present.
+#
+# One entry per line, matched as a SUBSTRING of the filename, so version bumps
+# do not need edits here: "AlwaysStrong" matches 20-AlwaysStrong-v1.0.4.zip.
+# Applies to ksu-autoinstall/ (module zips, boot scripts, allowlist) and to
+# prebuilts/extra-apps/prebuilt/ (apks, app sets, privapp permission xml).
+# Anything not listed is left out, which is how the personal-only pieces
+# (shell-root.allowlist, ksu_script.sh) stay out of a published build.
+
+# KernelSU modules -- not errlog (debug capture) or Vector: those are personal-build only
+ReZygisk
+AlwaysStrong
+HMA-OSS
+bindhosts
+susfs
+Hybrid-Mount
+lowbatt
+f2fs_compress
+# Keeps Play Store from updating the baked Pixel Camera; the zip carries
+# detach.txt (com.google.android.GoogleCamera), applied on install.
+zygisk-detach
+
+# install-apps.sh installs the official KernelSU-Next manager (ksu-official/,
+# shipped in every release build) and install-apps/ apks as user apps.
+install-apps
+
+# Apps (baked into /product). No KernelSUNext: release builds use the official
+# manager as a user app, not our baked one.
+AuroraStore
+MicroG
+Gboard
+# Pixel Camera; zygisk-detach keeps Play Store from updating it.
+GoogleCamera
+privapp-permissions-gboard.xml
+# Current Play versions of Google system apps (Carrier Services, eSIM, Android
+# Auto, Play services, Google app, Play Store, ...) replacing the ROM's older
+# copies (overrides). Must ship: the ROM
+# copy is gone, so leaving them out of a transition build would hide the app
+# itself. Includes privapp-permissions-SysUpd.xml and -SysUpd-gapps.xml.
+SysUpd
