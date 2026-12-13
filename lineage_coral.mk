@@ -50,6 +50,22 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
 
 $(call inherit-product, vendor/google/coral/coral-vendor.mk)
 
+# MindTheGapps (vendor/gapps), same switch as sunfish. CORAL_GAPPS picks the set:
+#   full  (default) the whole MindTheGapps set
+#   mini  MindTheGapps' reduced set (TARGET_IS_GROUPER): no SetupWizard,
+#         GoogleRestore, Wellbeing, Velvet, Markup, Speech Services, TalkBack
+#   none  no Google apps (e.g. CORAL_GAPPS=none m bacon)
+CORAL_GAPPS ?= full
+ifeq ($(filter full mini none,$(CORAL_GAPPS)),)
+$(error CORAL_GAPPS=$(CORAL_GAPPS): use full, mini or none)
+endif
+ifneq ($(CORAL_GAPPS),none)
+ifeq ($(CORAL_GAPPS),mini)
+TARGET_IS_GROUPER := true
+endif
+$(call inherit-product, vendor/gapps/arm64/arm64-vendor.mk)
+endif
+
 # Motion Sense (Soli/Oslo): OsloFeedback, bridge, settings, SystemUI overlay.
 # Must come after the device and vendor products. Country override: coral has
 # no SIM and Oslo otherwise gates availability on the network country.
