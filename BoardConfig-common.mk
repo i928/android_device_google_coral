@@ -93,6 +93,14 @@ endif
 
 # Partitions
 -include vendor/lineage/config/BoardConfigReservedSize.mk
+# GApps and the preinstalled apps are baked in (lineage_coral.mk, preinstall.mk),
+# so nothing gets flashed into these images later: no reserve. With LineageOS'
+# 1.19GB product reserve the four images sum to 5.94GB against the hard 4.88GB
+# BOARD_SUPER_PARTITION_SIZE / 2 ceiling. Same as sunfish.
+BOARD_SYSTEMIMAGE_PARTITION_RESERVED_SIZE := 0
+BOARD_PRODUCTIMAGE_PARTITION_RESERVED_SIZE := 0
+BOARD_SYSTEM_EXTIMAGE_PARTITION_RESERVED_SIZE := 0
+BOARD_VENDORIMAGE_PARTITION_RESERVED_SIZE := 0
 BOARD_BOOTIMAGE_PARTITION_SIZE := 0x04000000
 BOARD_DTBOIMG_PARTITION_SIZE := 8388608
 BOARD_FLASH_BLOCK_SIZE := 131072
