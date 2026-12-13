@@ -3,6 +3,11 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+# Zip and version names carry the build time (lineage-24.0-YYYYMMDD_HHMMSS-...),
+# so several builds on one day are told apart. Must be set before the inherit
+# below: vendor/lineage/config/version.mk reads it. Same as crosshatch/sunfish.
+LINEAGE_VERSION_APPEND_TIME_OF_DAY := true
+
 # Inherit some common Lineage stuff.
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
