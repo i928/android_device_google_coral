@@ -526,3 +526,10 @@ PRODUCT_COPY_FILES += \
 
 # Preinstalled apps, KernelSU autoinstall, /data/adb seed (as sunfish/crosshatch)
 include device/google/coral/preinstall.mk
+
+# f2fs compression on /data (as sunfish/crosshatch): fstab mounts it with
+# compress_algorithm=lz4:9, compress_mode=user and fscompress, so vold formats
+# userdata with the compression feature; f2fs_io sets the compression flag on
+# files (daily_clean.sh with the f2fs_compress module).
+PRODUCT_PACKAGES += \
+    f2fs_io

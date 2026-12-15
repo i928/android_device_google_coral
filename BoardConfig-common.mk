@@ -128,6 +128,9 @@ BOARD_USES_METADATA_PARTITION := true
 BOARD_USES_RECOVERY_AS_BOOT := true
 BOARD_VENDORIMAGE_FILE_SYSTEM_TYPE := erofs
 TARGET_USERIMAGES_USE_F2FS := true
+BOARD_USERDATAIMAGE_FILE_SYSTEM_TYPE := f2fs
+# make_f2fs features for userdata.img (f2fs compression on /data, see fstab)
+BOARD_USERDATAIMAGE_FILE_SYSTEM_COMPRESS := extra_attr,compression,inode_checksum,sb_checksum
 
 # Platform
 TARGET_BOARD_PLATFORM := msmnile
